@@ -6,7 +6,15 @@
             "command": "/usr/bin/g++",
             "args": [
                 "-fdiagnostics-color=always",
-                "-g",
+                "-ggdb",
+                "-pedantic-errors",
+                "-Wall",
+                "-Weffc++",
+                "-Wextra",
+                "-Wconversion",
+                "-Wsign-conversion",
+                "-Werror",
+                "-std=c++26",
                 "${file}",
                 "-o",
                 "${fileDirname}/build/${fileBasenameNoExtension}"
