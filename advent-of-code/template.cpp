@@ -6,10 +6,10 @@
 
 using namespace std;
 
-vector<string> readLines(const string& fileName) {
-  ifstream file{fileName};
+vector<string> ReadLines(const string& file_name) {
+  ifstream file{file_name};
   if (!file) {
-    throw runtime_error("Failed to open " + fileName);
+    throw runtime_error("Failed to open " + file_name);
   }
 
   vector<string> lines{};
@@ -22,21 +22,21 @@ vector<string> readLines(const string& fileName) {
   return lines;
 }
 
-int part1([[maybe_unused]] const vector<string>& lines) {
+int Part1([[maybe_unused]] const vector<string>& lines) {
   int result = 0;
   return result;
 }
 
-int part2([[maybe_unused]] const vector<string>& lines) {
+int Part2([[maybe_unused]] const vector<string>& lines) {
   int result = 0;
   return result;
 }
 
 int main() {
-  const vector<string> lines = readLines("input.txt");
+  const vector<string> lines = ReadLines("input.txt");
 
-  println("Part 1: {}", part1(lines));
-  println("Part 2: {}", part2(lines));
+  println("Part 1: {}", Part1(lines));
+  println("Part 2: {}", Part2(lines));
 
   return 0;
 }
