@@ -14,7 +14,6 @@ vector<string> ReadLines(const string& file_name) {
 
   vector<string> lines{};
   string line{};
-
   while (getline(file, line)) {
     lines.push_back(line);
   }
