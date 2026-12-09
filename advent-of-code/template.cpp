@@ -22,12 +22,12 @@ vector<string> ReadLines(const string& file_name) {
 }
 
 int Part1([[maybe_unused]] const vector<string>& lines) {
-  int result = 0;
+  int result{0};
   return result;
 }
 
 int Part2([[maybe_unused]] const vector<string>& lines) {
-  int result = 0;
+  int result{0};
   return result;
 }
 
