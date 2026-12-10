@@ -1,41 +1,54 @@
+#include <cstdint>
 #include <fstream>
+#include <iostream>
 #include <print>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
-using namespace std;
-
-vector<string> ReadLines(const string& file_name) {
-  ifstream file{file_name};
+std::vector<std::string> ReadLines(const std::string& input_file) {
+  std::ifstream file{input_file};
   if (!file) {
-    throw runtime_error("Failed to open " + file_name);
+    throw std::runtime_error("Failed to open " + input_file);
   }
 
-  vector<string> lines{};
-  string line{};
-  while (getline(file, line)) {
+  std::vector<std::string> lines{};
+  std::string line{};
+  while (std::getline(file, line)) {
     lines.push_back(line);
   }
 
   return lines;
 }
 
-int Part1([[maybe_unused]] const vector<string>& lines) {
-  int result{0};
+std::int64_t Part1([[maybe_unused]] const std::vector<std::string>& lines) {
+  std::int64_t result{0};
   return result;
 }
 
-int Part2([[maybe_unused]] const vector<string>& lines) {
-  int result{0};
+std::int64_t Part2([[maybe_unused]] const std::vector<std::string>& lines) {
+  std::int64_t result{0};
   return result;
 }
 
-int main() {
-  const vector<string> lines = ReadLines("input.txt");
+int main(int argc, char* argv[]) {
+  if (argc > 2) {
+    std::println(std::cerr, "Usage: {} [input_file]", argv[0]);
+    return 1;
+  }
 
-  println("Part 1: {}", Part1(lines));
-  println("Part 2: {}", Part2(lines));
+  try {
+    const std::string input_file{argc == 2 ? argv[1] : "input.txt"};
+
+    const std::vector<std::string> lines{ReadLines(input_file)};
+
+    std::println("Part 1: {}", Part1(lines));
+    std::println("Part 2: {}", Part2(lines));
+
+  } catch (const std::exception& e) {
+    std::println(std::cerr, "Error: {}", e.what());
+    return 1;
+  }
 
   return 0;
 }
