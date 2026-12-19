@@ -1,42 +1,44 @@
 #include <algorithm>
+#include <array>
+#include <cstddef>
+#include <cstdint>
 #include <fstream>
+#include <iostream>
 #include <print>
 #include <stdexcept>
 #include <string>
 #include <vector>
 
-using namespace std;
-
-vector<string> ReadLines(const string& file_name) {
-  ifstream file{file_name};
+std::vector<std::string> ReadLines(const std::string& input_file) {
+  std::ifstream file{input_file};
   if (!file) {
-    throw runtime_error("Failed to open " + file_name);
+    throw std::runtime_error("Failed to open " + input_file);
   }
 
-  vector<string> lines{};
-  string line{};
-
-  while (getline(file, line)) {
+  std::vector<std::string> lines{};
+  std::string line{};
+  while (std::getline(file, line)) {
     lines.push_back(line);
   }
 
   return lines;
 }
 
-int Part1(const vector<string>& lines) {
-  const string input{lines[0]};
+std::int64_t Part1(const std::vector<std::string>& lines) {
+  const std::string input{lines[0]};
 
-  const string sequence{"roygbv"};
-  array<int, 26> waypoints{};
-  for (size_t i{0}; i < sequence.size(); ++i) {
-    waypoints[static_cast<size_t>(sequence[i] - 'a')] = static_cast<int>(i + 1);
+  const std::string sequence{"roygbv"};
+  std::array<int, 26> waypoints{};
+  for (std::ptrdiff_t i{0}; i < std::ssize(sequence); ++i) {
+    waypoints[static_cast<std::size_t>(sequence[static_cast<std::size_t>(i)] -
+                                       'a')] = static_cast<int>(i) + 1;
   }
 
-  int distance{0};
+  std::int64_t distance{0};
   char previous{'r'};
   for (const char current : input) {
-    const int difference{waypoints[static_cast<size_t>(current - 'a')] -
-                         waypoints[static_cast<size_t>(previous - 'a')]};
+    const int difference{waypoints[static_cast<std::size_t>(current - 'a')] -
+                         waypoints[static_cast<std::size_t>(previous - 'a')]};
     if (difference > 0) {
       distance += difference;
     } else {
@@ -48,32 +50,33 @@ int Part1(const vector<string>& lines) {
   return distance;
 }
 
-int Part2(const vector<string>& lines) {
-  string input{lines[0]};
+std::int64_t Part2(const std::vector<std::string>& lines) {
+  std::string input{lines[0]};
 
-  const string sequence{"rvbgyo"};
-  array<int, 26> waypoints{};
-  for (size_t i{0}; i < sequence.size(); ++i) {
-    waypoints[static_cast<size_t>(sequence[i] - 'a')] = static_cast<int>(i + 1);
+  const std::string sequence{"rvbgyo"};
+  std::array<int, 26> waypoints{};
+  for (std::ptrdiff_t i{0}; i < std::ssize(sequence); ++i) {
+    waypoints[static_cast<std::size_t>(sequence[static_cast<std::size_t>(i)] -
+                                       'a')] = static_cast<int>(i) + 1;
   }
 
-  std::sort(input.begin(), input.end(), [&waypoints](char a, char b) {
-    return waypoints[static_cast<size_t>(a - 'a')] <
-           waypoints[static_cast<size_t>(b - 'a')];
+  std::ranges::sort(input, [&waypoints](char a, char b) {
+    return waypoints[static_cast<std::size_t>(a - 'a')] <
+           waypoints[static_cast<std::size_t>(b - 'a')];
   });
 
-  const string sequence2{"roygbv"};
-  array<int, 26> waypoints2{};
-  for (size_t i{0}; i < sequence2.size(); ++i) {
-    waypoints2[static_cast<size_t>(sequence2[i] - 'a')] =
-        static_cast<int>(i + 1);
+  const std::string sequence2{"roygbv"};
+  std::array<int, 26> waypoints2{};
+  for (std::ptrdiff_t i{0}; i < std::ssize(sequence2); ++i) {
+    waypoints2[static_cast<std::size_t>(sequence2[static_cast<std::size_t>(i)] -
+                                        'a')] = static_cast<int>(i) + 1;
   }
 
-  int distance{0};
+  std::int64_t distance{0};
   char previous{'r'};
   for (const char current : input) {
-    const int difference{waypoints2[static_cast<size_t>(current - 'a')] -
-                         waypoints2[static_cast<size_t>(previous - 'a')]};
+    const int difference{waypoints2[static_cast<std::size_t>(current - 'a')] -
+                         waypoints2[static_cast<std::size_t>(previous - 'a')]};
     if (difference > 0) {
       distance += difference;
     } else {
@@ -85,11 +88,24 @@ int Part2(const vector<string>& lines) {
   return distance;
 }
 
-int main() {
-  const vector<string> lines = ReadLines("input.txt");
+int main(int argc, char* argv[]) {
+  if (argc > 2) {
+    std::println(std::cerr, "Usage: {} [input_file]", argv[0]);
+    return 1;
+  }
 
-  println("Part 1: {}", Part1(lines));
-  println("Part 2: {}", Part2(lines));
+  try {
+    const std::string input_file{argc == 2 ? argv[1] : "input.txt"};
+
+    const std::vector<std::string> lines{ReadLines(input_file)};
+
+    std::println("Part 1: {}", Part1(lines));
+    std::println("Part 2: {}", Part2(lines));
+
+  } catch (const std::exception& e) {
+    std::println(std::cerr, "Error: {}", e.what());
+    return 1;
+  }
 
   return 0;
 }
