@@ -1,14 +1,15 @@
 #include <array>
 #include <cstddef>
+#include <print>
 #include <string>
 
 using namespace std;
 
 /**
- * m = s.size()
- * n = t.size()
+ * n = s.size()
+ * m = t.size()
  *
- * Time Complexity: O(m + n)
+ * Time Complexity: O(n + m)
  *
  * Space Complexity: O(1)
  */
@@ -36,3 +37,21 @@ class Solution {
     return true;
   }
 };
+
+int main() {
+  std::println("Example 1:");
+  std::string example1_input1{"anagram"};
+  std::string example1_input2{"nagaram"};
+  std::println("Input: {}, {}", example1_input1, example1_input2);
+  std::println("Output: {}",
+               Solution{}.isAnagram(example1_input1, example1_input2));
+  std::println();
+
+  std::println("Example 2:");
+  std::string example2_input1{"rat"};
+  std::string example2_input2{"car"};
+  std::println("Input: {}, {}", example2_input1, example2_input2);
+  std::println("Output: {}",
+               Solution{}.isAnagram(example2_input1, example2_input2));
+  std::println();
+}
